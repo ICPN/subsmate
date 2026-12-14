@@ -4,6 +4,7 @@ import { listSubscriptions, listServices, listPeople, type SubscriptionView } fr
 import { NewSubscriptionButton } from "@/components/SubscriptionActions";
 import { PageHeader } from "@/components/PageHeader";
 import { SubscriptionsTable } from "@/components/SubscriptionsTable";
+import { StatusEmail } from "@/components/StatusEmail";
 import { parseSort, sortRows, type SortValue } from "@/lib/sorting";
 import { type PaymentStatus } from "@/lib/billing";
 
@@ -87,6 +88,18 @@ export default async function SubscriptionsPage({
     key: "scadenza",
     dir: "asc",
   });
+  // Una persona con due abbonamenti nello stesso stato riceve una mail sola.
+  const emailStatus = status === "in_scadenza" || status === "in_ritardo" ? status : null;
+  const statusEmails = emailStatus
+    ? [
+        ...new Set(
+          filtered
+            .map((sub) => sub.person?.email)
+            .filter((email): email is string => Boolean(email))
+        ),
+      ].sort()
+    : [];
+
   const subscriptions = sortRows(filtered, SORT_ACCESSORS[currentSort.key], currentSort.dir);
 
   // La ricerca testuale non viene applicata qui: la applica il componente
@@ -132,6 +145,11 @@ export default async function SubscriptionsPage({
               })),
             ]}
           />
+        ) : null}
+        {emailStatus ? (
+          <div className="ml-auto">
+            <StatusEmail key={emailStatus} status={emailStatus} emails={statusEmails} />
+          </div>
         ) : null}
       </div>
 

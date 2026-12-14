@@ -369,6 +369,11 @@ export default async function GuidePage() {
               <li>
                 <Ui>Abbonamenti</Ui>: filtra per stato o per servizio, e cerca per nome, email o
                 servizio. Il filtro resta nell’indirizzo della pagina, quindi si può condividere.
+                Con il filtro «In scadenza» o «In ritardo», <Ui>Prepara email</Ui> raccoglie gli
+                indirizzi di chi è in quello stato, una volta per persona e nel rispetto del
+                filtro per servizio, e un testo generico adatto allo stato, da ritoccare: si copiano con{" "}
+                <Ui>Copia indirizzi</Ui> e <Ui>Copia messaggio</Ui>. Gli importi non ci sono,
+                perché cambiano da persona a persona.
               </li>
               <li>
                 <Ui>Persone</Ui>: per ogni persona il totale dovuto su tutti i suoi servizi, utile
