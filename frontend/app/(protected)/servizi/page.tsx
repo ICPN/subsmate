@@ -53,16 +53,14 @@ export default async function ServicesPage({
     <div className="space-y-6">
       <PageHeader
         title="Servizi"
-        description="Tariffe dei servizi LLM. Aggiungere un servizio non richiede modifiche al codice: è un record in più."
+        description="Tariffe e disponibilità dei servizi condivisi."
         action={<NewServiceButton />}
       />
 
       <Card title="Elenco">
         {allServices.length === 0 ? (
-          <EmptyState emoji="🧩" title="Nessun servizio configurato">
-            Esegui <code className="font-mono text-xs">python execution/seed_services.py</code>{" "}
-            per creare Claude e ChatGPT, oppure usa{" "}
-            <code className="font-mono text-xs">POST /api/services</code>.
+          <EmptyState title="Nessun servizio configurato">
+            Aggiungi un servizio per configurarne la tariffa.
           </EmptyState>
         ) : (
           <TableWrap>

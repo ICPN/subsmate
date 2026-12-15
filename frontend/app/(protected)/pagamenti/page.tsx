@@ -124,7 +124,7 @@ export default async function PaymentsPage({
         }
       >
         {payments.length === 0 ? (
-          <EmptyState emoji="🧾" title="Nessun pagamento registrato">
+          <EmptyState title="Nessun pagamento registrato">
             Registra il primo pagamento con il pulsante in alto, oppure dalla scheda di
             un abbonamento.
           </EmptyState>

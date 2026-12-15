@@ -66,19 +66,18 @@ export default async function PeoplePage({
       />
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
+        <StatCard label="Dovuto complessivo per ciclo" value={formatEUR(totalDue)} />
         <StatCard label="Persone registrate" value={String(people.length)} />
         <StatCard
           label="Abbonamenti attivi"
           value={String([...byPerson.values()].reduce((sum, e) => sum + e.count, 0))}
         />
-        <StatCard label="Dovuto complessivo per ciclo" value={formatEUR(totalDue)} />
       </div>
 
       <Card title="Elenco">
         {people.length === 0 ? (
-          <EmptyState emoji="👥" title="Nessuna persona registrata">
-            Le persone vengono create dall&apos;import del Google Sheet oppure con{" "}
-            <code className="font-mono text-xs">POST /api/people</code>.
+          <EmptyState title="Nessuna persona registrata">
+            Aggiungi una persona per visualizzarla qui.
           </EmptyState>
         ) : (
           <TableWrap>

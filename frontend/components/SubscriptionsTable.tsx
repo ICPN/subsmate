@@ -100,8 +100,8 @@ export function SubscriptionsTable({
       title="Elenco"
     >
       <div className="border-b border-[var(--border)] px-4 py-3">
-        <label htmlFor={searchId} className="sr-only">
-          Cerca fra gli abbonamenti
+        <label htmlFor={searchId} className="mb-1 block text-sm font-medium">
+          Cerca abbonamenti
         </label>
         <input
           id={searchId}
@@ -115,16 +115,11 @@ export function SubscriptionsTable({
       </div>
 
       {visible.length === 0 ? (
-        <EmptyState emoji="🔍" title="Nessun abbonamento da mostrare">
+        <EmptyState title="Nessun abbonamento da mostrare">
           {query.trim() ? (
             <>Nessun abbonamento corrisponde a «{query.trim()}».</>
           ) : totalCount === 0 ? (
-            <>
-              Importa i dati esistenti dal Google Sheet con{" "}
-              <code className="font-mono text-xs">execution/import_subs_from_sheet.py</code>,
-              oppure creane uno con{" "}
-              <code className="font-mono text-xs">POST /api/subscriptions</code>.
-            </>
+            "Aggiungi un abbonamento per visualizzarlo qui."
           ) : hasFilters ? (
             "Nessun abbonamento corrisponde ai filtri selezionati."
           ) : null}

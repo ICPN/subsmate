@@ -17,7 +17,7 @@ export function StatusBadge({ status }: { status: PaymentStatus }) {
   const color = COLORS[status];
   return (
     <span
-      className="inline-flex items-center whitespace-nowrap rounded-[var(--radius)] px-2 py-0.5 text-xs font-medium"
+      className="inline-flex items-center whitespace-nowrap rounded-[var(--radius)] px-2 py-1 text-xs font-medium"
       style={{
         color,
         // 1f in esadecimale ≈ 12% di opacità, come da guidelines.

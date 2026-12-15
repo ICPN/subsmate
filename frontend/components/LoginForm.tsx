@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { buttonPrimary } from "@/components/ui";
+import { inputClass } from "@/components/form";
 
 export function LoginForm({ from }: { from: string }) {
   const router = useRouter();
@@ -38,25 +39,25 @@ export function LoginForm({ from }: { from: string }) {
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       <label className="block">
-        <span className="mb-1 block text-xs font-medium text-[var(--ink-muted)]">Email</span>
+        <span className="mb-1 block text-sm font-medium">Email</span>
         <input
           type="email"
           name="email"
           required
           autoComplete="username"
           autoFocus
-          className="w-full rounded-[var(--radius)] border border-[var(--border)] px-3 py-2 text-sm"
+          className={inputClass}
         />
       </label>
 
       <label className="block">
-        <span className="mb-1 block text-xs font-medium text-[var(--ink-muted)]">Password</span>
+        <span className="mb-1 block text-sm font-medium">Password</span>
         <input
           type="password"
           name="password"
           required
           autoComplete="current-password"
-          className="w-full rounded-[var(--radius)] border border-[var(--border)] px-3 py-2 text-sm"
+          className={inputClass}
         />
       </label>
 

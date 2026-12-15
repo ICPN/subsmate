@@ -1,3 +1,4 @@
+import { DashboardCharts } from "@/components/DashboardCharts";
 import Link from "next/link";
 import { requireAdmin } from "@/lib/requireAdmin";
 import { getDashboardData } from "@/lib/queries";
@@ -68,8 +69,7 @@ export default async function DashboardPage({
         description={
           <>
             <Emoji>👋</Emoji>
-            Ciao {firstName}, ecco quanto è dovuto nel ciclo corrente e chi va sollecitato. Ogni
-            riquadro porta alla pagina che lo gestisce.
+            Ciao {firstName}, ecco gli importi del ciclo corrente e gli abbonamenti da seguire.
           </>
         }
         action={
@@ -94,8 +94,13 @@ export default async function DashboardPage({
           href="/abbonamenti"
         />
         <StatCard
+          label="Incassato"
+          value={formatEUR(totals.totalCollected)}
+          hint={`di cui ${formatEUR(totals.donationsCollected)} in donazioni`}
+          href="/pagamenti"
+        />
+        <StatCard
           label="In ritardo"
-          emoji="⚠️"
           value={String(counters.in_ritardo)}
           hint="da sollecitare"
           tone={counters.in_ritardo > 0 ? "critical" : "default"}
@@ -103,7 +108,6 @@ export default async function DashboardPage({
         />
         <StatCard
           label="In scadenza"
-          emoji="⏳"
           value={String(counters.in_scadenza)}
           hint="entro 15 giorni"
           tone={counters.in_scadenza > 0 ? "warn" : "default"}
@@ -111,19 +115,14 @@ export default async function DashboardPage({
         />
         <StatCard
           label="Da attivare"
-          emoji="🌱"
           value={String(counters.da_attivare)}
           hint="in attesa del primo pagamento"
           tone={counters.da_attivare > 0 ? "neutral" : "default"}
           href="/abbonamenti?status=da_attivare"
         />
-        <StatCard
-          label="Incassato"
-          value={formatEUR(totals.totalCollected)}
-          hint={`di cui ${formatEUR(totals.donationsCollected)} in donazioni`}
-          href="/pagamenti"
-        />
       </div>
+
+      <DashboardCharts byService={byService} counters={counters} due={totals.dueThisCycle} />
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <Card
@@ -138,7 +137,7 @@ export default async function DashboardPage({
           }
         >
           {byService.length === 0 ? (
-            <EmptyState emoji="📭" title="Nessun abbonamento attivo">
+            <EmptyState title="Nessun abbonamento attivo">
               La ripartizione compare quando c&apos;è almeno un abbonamento attivo.
             </EmptyState>
           ) : (
@@ -199,7 +198,7 @@ export default async function DashboardPage({
           }
         >
           {recentPayments.length === 0 ? (
-            <EmptyState emoji="🧾" title="Nessun pagamento registrato">
+            <EmptyState title="Nessun pagamento registrato">
               I pagamenti compaiono qui appena ne registri uno.
             </EmptyState>
           ) : (
@@ -309,7 +308,7 @@ export default async function DashboardPage({
         }
       >
         {attention.length === 0 ? (
-          <EmptyState emoji="🎉" title="Nessun abbonamento da seguire">
+          <EmptyState title="Nessun abbonamento da seguire">
             Tutti gli abbonamenti attivi sono in regola. Gli abbonamenti compaiono qui quando
             mancano meno di 15 giorni alla scadenza.
           </EmptyState>

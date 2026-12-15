@@ -84,7 +84,7 @@ export function StatCard({
   } as const;
 
   const base =
-    "block rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] px-3 py-4 text-center sm:px-4 sm:py-5";
+    "block rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] px-4 py-4 text-left sm:py-5";
   // Il feedback del click è bordo e sfondo, mai uno dei quattro colori di
   // stato: quelli restano riservati allo stato di un abbonamento.
   const interattivo =
@@ -93,12 +93,12 @@ export function StatCard({
   const contenuto = (
     <>
       <p
-        className="tnum font-[family-name:var(--font-manrope)] text-[24px] font-bold leading-none sm:text-[32px]"
+        className="tnum wrap-anywhere font-[family-name:var(--font-manrope)] text-[clamp(18px,5.5vw,24px)] font-bold leading-none sm:text-[32px]"
         style={{ color: TONES[tone] }}
       >
         {value}
       </p>
-      <p className="mt-1.5 text-sm font-medium">
+      <p className="mt-2 text-sm font-medium text-[var(--ink-muted)]">
         {emoji ? <Emoji>{emoji}</Emoji> : null}
         {label}
       </p>
@@ -115,7 +115,7 @@ export function StatCard({
 }
 
 const BUTTON_BASE =
-  "inline-flex items-center justify-center whitespace-nowrap rounded-[var(--radius)] px-4 py-2 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50";
+  "inline-flex items-center justify-center whitespace-nowrap rounded-[var(--radius)] px-4 py-2 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink-navy)] disabled:cursor-not-allowed disabled:opacity-50";
 
 export const buttonPrimary = `${BUTTON_BASE} bg-[var(--ink-navy)] text-white hover:bg-[#232a42]`;
 export const buttonSecondary = `${BUTTON_BASE} border border-[var(--border)] bg-transparent text-[var(--ink-navy)] hover:bg-[var(--surface)]`;
@@ -243,21 +243,13 @@ export function Td({
 
 export function EmptyState({
   title,
-  emoji,
   children,
 }: {
   title: string;
-  /** Dice di che vuoto si tratta: 🧾 pagamenti, 👥 persone, 🔍 ricerca senza risultati. */
-  emoji?: string;
   children?: ReactNode;
 }) {
   return (
     <div className="px-4 py-8 text-center">
-      {emoji ? (
-        <p aria-hidden className="mb-2 text-[32px] leading-none">
-          {emoji}
-        </p>
-      ) : null}
       <p className="font-[family-name:var(--font-manrope)] text-[18px] font-semibold">{title}</p>
       {children ? (
         <div className="mx-auto mt-2 max-w-md text-sm break-words text-[var(--ink-muted)]">{children}</div>
