@@ -52,6 +52,17 @@ body {
   line-height: 1.55;
 }
 
+/* Evita lo zoom automatico sui campi, lasciando attivo il pinch-to-zoom. */
+@media (width < 48rem), (any-pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="reset"]),
+  select,
+  textarea {
+    min-width: 0;
+    max-width: 100%;
+    font-size: max(16px, 1rem);
+  }
+}
+
 h1,
 h2,
 h3 {

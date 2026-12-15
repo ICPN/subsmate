@@ -365,9 +365,11 @@ export default async function GuidePage() {
               <li>
                 <Ui>Dashboard</Ui>: i riquadri «In ritardo» e «In scadenza» contano gli abbonamenti
                 da seguire, e la tabella «Abbonamenti da seguire» li elenca dal più arretrato.
+                <Ui>Dovuto per servizio</Ui> confronta le quote del ciclo corrente.
+                <Ui>Abbonamenti per stato</Ui> include anche quelli in regola e da attivare.
               </li>
               <li>
-                <Ui>Abbonamenti</Ui>: filtra per stato o per servizio, e cerca per nome, email o
+                <Ui>Abbonamenti</Ui>: filtra per stato o servizio. In <Ui>Cerca abbonamenti</Ui> cerca per nome, email o
                 servizio. Il filtro resta nell’indirizzo della pagina, quindi si può condividere.
                 Con il filtro «In scadenza» o «In ritardo», <Ui>Prepara email</Ui> raccoglie gli
                 indirizzi di chi è in quello stato, una volta per persona e nel rispetto del

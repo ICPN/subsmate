@@ -120,7 +120,7 @@ export default async function SubscriptionsPage({
     <div className="space-y-6">
       <PageHeader
         title="Abbonamenti"
-        description="Una riga per ogni coppia persona × servizio. Quota, scadenza e stato sono calcolati dall'ultimo pagamento registrato."
+        description="Consulta quote, scadenze e stato degli abbonamenti per persona e servizio."
         action={<NewSubscriptionButton people={peopleOptions} services={serviceOptions} />}
       />
 

@@ -11,7 +11,7 @@ import type {
  */
 
 export const inputClass =
-  "w-full rounded-[var(--radius)] border border-[var(--border)] bg-[var(--paper)] px-3 py-2 text-sm text-[var(--ink-navy)]";
+  "w-full rounded-[var(--radius)] border border-[var(--border)] bg-[var(--paper)] px-3 py-2 text-base text-[var(--ink-navy)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink-navy)]";
 
 export function Field({
   label,
@@ -24,7 +24,7 @@ export function Field({
 }) {
   return (
     <label className="block">
-      <span className="mb-1 block text-xs font-medium text-[var(--ink-muted)]">{label}</span>
+      <span className="mb-1 block text-sm font-medium">{label}</span>
       {children}
       {hint ? <span className="mt-1 block text-xs text-[var(--ink-muted)]">{hint}</span> : null}
     </label>

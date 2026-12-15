@@ -18,7 +18,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "SubsMate — Gestione abbonamenti team",
   description:
-    "Gestione degli abbonamenti condivisi ai servizi LLM: quote, scadenze, stato pagamenti e storico.",
+    "Gestione delle quote, delle scadenze e dei pagamenti degli abbonamenti condivisi del team.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

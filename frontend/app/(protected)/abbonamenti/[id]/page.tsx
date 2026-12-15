@@ -146,12 +146,6 @@ export default async function SubscriptionDetailPage({
       {sub.migration ? <MigrationBanner migration={sub.migration} /> : null}
 
       <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-        <DetailTile label="Servizio">
-          {sub.service ? <ServiceMark name={sub.service.name} logo={sub.service.logo} /> : "—"}
-        </DetailTile>
-        <DetailTile label="Periodicità">
-          <Pill>{PERIODICITY_LABELS[sub.periodicity] ?? sub.periodicity}</Pill>
-        </DetailTile>
         <DetailTile label="Totale dovuto per ciclo">
           <span className="tnum font-[family-name:var(--font-manrope)] text-[20px] font-bold">
             {formatEUR(sub.computed.totalDue)}
@@ -181,6 +175,12 @@ export default async function SubscriptionDetailPage({
               Anticipo da recuperare {formatEUR(-sub.firstCycleCreditAvailable)}
             </span>
           ) : null}
+        </DetailTile>
+        <DetailTile label="Servizio">
+          {sub.service ? <ServiceMark name={sub.service.name} logo={sub.service.logo} /> : "—"}
+        </DetailTile>
+        <DetailTile label="Periodicità">
+          <Pill>{PERIODICITY_LABELS[sub.periodicity] ?? sub.periodicity}</Pill>
         </DetailTile>
         <DetailTile label="Prossima scadenza">
           <span className="tnum">{formatDate(sub.computed.nextDueDate)}</span>
@@ -212,7 +212,7 @@ export default async function SubscriptionDetailPage({
           }
         >
           {payments.length === 0 ? (
-            <EmptyState emoji="🧾" title="Nessun pagamento registrato">
+            <EmptyState title="Nessun pagamento registrato">
               {sub.onboardingStatus === "da_attivare"
                 ? (
                   <>
